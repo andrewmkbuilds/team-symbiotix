@@ -1,0 +1,97 @@
+{
+  "name": "MonitoringSite",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "site_type": {
+      "type": "string",
+      "enum": [
+        "Urban",
+        "Coastal",
+        "Wetland",
+        "Desert",
+        "Woodland",
+        "Agricultural",
+        "Campus or school",
+        "Other"
+      ]
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "monitoring_status": {
+      "type": "string",
+      "enum": [
+        "Baseline established",
+        "Active monitoring",
+        "Seasonal monitoring",
+        "Planned"
+      ],
+      "default": "Planned"
+    },
+    "monitoring_since": {
+      "type": "string",
+      "format": "date"
+    },
+    "habitat_notes": {
+      "type": "string"
+    },
+    "related_project_id": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "draft",
+        "archived"
+      ],
+      "default": "published"
+    }
+  },
+  "required": [
+    "name",
+    "latitude",
+    "longitude"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

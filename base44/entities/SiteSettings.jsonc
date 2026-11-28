@@ -1,0 +1,85 @@
+{
+  "name": "SiteSettings",
+  "type": "object",
+  "properties": {
+    "organization_name": {
+      "type": "string",
+      "default": "SYMBIOTIX"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "location": {
+      "type": "string",
+      "default": "Dubai, United Arab Emirates"
+    },
+    "story": {
+      "type": "string"
+    },
+    "mission": {
+      "type": "string"
+    },
+    "vision": {
+      "type": "string"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "instagram_url": {
+      "type": "string"
+    },
+    "linkedin_url": {
+      "type": "string"
+    },
+    "youtube_url": {
+      "type": "string"
+    },
+    "sponsorship_deck_url": {
+      "type": "string"
+    },
+    "announcement_active": {
+      "type": "boolean",
+      "default": false
+    },
+    "announcement_label": {
+      "type": "string"
+    },
+    "announcement_text": {
+      "type": "string"
+    },
+    "announcement_link": {
+      "type": "string"
+    },
+    "privacy_policy": {
+      "type": "string"
+    },
+    "terms_of_use": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "organization_name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

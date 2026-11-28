@@ -1,0 +1,137 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "Concept",
+        "Research",
+        "Prototyping",
+        "Testing",
+        "Field pilot",
+        "Complete"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Biotechnology & Bioscience",
+        "Environmental Sustainability",
+        "Research & Experimentation",
+        "Engineering & Prototyping",
+        "Data, Sensors & Technology",
+        "Scientific Communication"
+      ]
+    },
+    "problem": {
+      "type": "string"
+    },
+    "research_question": {
+      "type": "string"
+    },
+    "background": {
+      "type": "string"
+    },
+    "concept": {
+      "type": "string"
+    },
+    "development_process": {
+      "type": "string"
+    },
+    "materials": {
+      "type": "string"
+    },
+    "methodology": {
+      "type": "string"
+    },
+    "observations": {
+      "type": "string"
+    },
+    "results": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "string"
+    },
+    "next_steps": {
+      "type": "string"
+    },
+    "cover_image": {
+      "type": "string"
+    },
+    "gallery": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contributors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "order": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "draft",
+        "archived"
+      ],
+      "default": "published"
+    }
+  },
+  "required": [
+    "title",
+    "summary"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

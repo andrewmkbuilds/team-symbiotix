@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYMBIOTIX | FLOOD RESPONSE CONSOLE</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1f17'/%3E%3Cpath d='M16 4C10.5 9.2 7.5 14 7.5 18.5a8.5 8.5 0 0 0 17 0C24.5 14 21.5 9.2 16 4Z' fill='%23166534' stroke='%234ade80' stroke-width='2'/%3E%3Ccircle cx='16' cy='11' r='2' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
+</head>
+<body>
+  <!-- ====================================================================
+       TOP HEADER & NAVIGATION
+       ==================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/live" aria-label="SYMBIOTIX Flood Response Console Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C7.5 6.2 5 10 5 13.8A7 7 0 0 0 19 13.8C19 10 16.5 6.2 12 2Z" stroke="#4ade80" stroke-width="1.8" fill="rgba(74,222,128,0.14)"/>
+            <path d="M12 7v11M12 12l4-3M12 14.5l-3.5-2.5" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="12" cy="7" r="1.5" fill="#fbbf24"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SYMBIOTIX <span>|</span> FLOOD RESPONSE CONSOLE</div>
+          <div class="brand-sub">IHS DUBAI · FLL BIOGLOW · CONNECTED BY NATURE. DRIVEN BY INNOVATION.</div>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Console modules">
+        <button class="nav-tab active" data-view="live" type="button">Live Console</button>
+        <button class="nav-tab" data-view="vegetation" type="button">Vegetation</button>
+        <button class="nav-tab" data-view="restoration" type="button">Restoration</button>
+        <button class="nav-tab" data-view="scent" type="button">Scent Lab <span class="badge badge-experimental" style="padding:1px 5px;font-size:9px">EXP</span></button>
+        <button class="nav-tab" data-view="alerts" type="button">Alert Centre <span class="nav-count" id="nav-alert-count">0</span></button>
+        <button class="nav-tab" data-view="architecture" type="button">Architecture</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-demo" id="btn-demo-toggle" type="button" title="Launch 9-step guided presentation mode">
+          <span aria-hidden="true">▶</span> Guided Demo
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         PERSISTENT SYSTEM STATUS STRIP (8 required indicators)
+         ================================================================== -->
+    <div class="status-strip" id="status-strip" aria-label="System Status Strip">
+      <div class="status-strip-inner">
+        <div class="status-cell is-sim" id="st-cell-mode">
+          <div class="status-k">SYSTEM STATUS</div>
+          <div class="status-v" id="st-mode"><span class="dot dot-pulse" style="color:#2dd4bf"></span> SIMULATED</div>
+        </div>
+        <div class="status-cell" id="st-cell-flood">
+          <div class="status-k">FLOOD MONITORING</div>
+          <div class="status-v" id="st-flood">NORMAL</div>
+        </div>
+        <div class="status-cell" id="st-cell-sensor">
+          <div class="status-k">WATER-LEVEL SENSOR</div>
+          <div class="status-v" id="st-sensor">1.22 m</div>
+        </div>
+        <div class="status-cell" id="st-cell-lights">
+          <div class="status-k">PATHWAY LIGHTING</div>
+          <div class="status-v" id="st-lights">STANDBY</div>
+        </div>
+        <div class="status-cell" id="st-cell-veg">
+          <div class="status-k">VEGETATION PROTECTION</div>
+          <div class="status-v" id="st-veg">STANDBY</div>
+        </div>
+        <div class="status-cell" id="st-cell-rest">
+          <div class="status-k">RESTORATION MODULE</div>
+          <div class="status-v" id="st-rest">LOCKED</div>
+        </div>
+        <div class="status-cell" id="st-cell-reading">
+          <div class="status-k">LAST READING (SIM)</div>
+          <div class="status-v" id="st-reading">04:30:00</div>
+        </div>
+        <div class="status-cell" id="st-cell-alerts">
+          <div class="status-k">ACTIVE ALERTS</div>
+          <div class="status-v" id="st-alerts">0 ACTIVE</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         GUIDED DEMONSTRATION MODE BAR (9-step presenter walkthrough)
+         ================================================================== -->
+    <div class="demo-bar" id="demo-bar" role="region" aria-label="Guided Demonstration Mode">
+      <div class="demo-bar-inner">
+        <div class="demo-info">
+          <div class="demo-kicker">
+            <span id="demo-step-counter">STEP 1 OF 9</span>
+            <span class="badge badge-simulated" id="demo-step-badge">SIMULATED</span>
+            <span class="muted">GUIDED PRESENTATION MODE</span>
+          </div>
+          <div class="demo-title" id="demo-step-title">Normal ecosystem conditions</div>
+          <p class="demo-text" id="demo-step-text"></p>
+          <div class="demo-dots" id="demo-dots" aria-label="Demo step progress"></div>
+        </div>
+        <div class="demo-controls">
+          <button class="btn btn-sm" id="demo-prev" type="button">← Previous</button>
+          <button class="btn btn-sm btn-primary" id="demo-next" type="button">Next →</button>
+          <button class="btn btn-sm" id="demo-restart" type="button">Restart</button>
+          <button class="btn btn-sm btn-crit" id="demo-exit" type="button">Exit Demo</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       MAIN CONTENT VIEWS
+       ==================================================================== -->
+  <main class="main-wrap">
+    <!-- Dynamic Emergency Alert Banner -->
+    <div class="alert-banner" id="global-alert-banner" role="alert">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="badge badge-warn" id="banner-sev">FLOOD WARNING</span>
+        <strong id="banner-title">Flood threshold exceeded</strong>
+        <span class="muted" id="banner-detail"></span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge badge-simulated">SIMULATED EVENT</span>
+        <button class="btn btn-sm" id="banner-open-alerts" type="button">View Alert Centre</button>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         VIEW 1: LIVE CONSOLE (#/live)
+         ================================================================== -->
+    <section class="view active" id="view-live" aria-label="Live Flood Response Console">
+      <!-- 5 Interactive Environmental Sensor Cards -->
+      <div class="sensor-grid" id="panel-sensors">
+        <article class="sensor-card" id="card-water">
+          <div class="sensor-top">
+            <span class="sensor-label">Water Level</span>
+            <span class="badge badge-simulated">SIMULATED</span>
+          </div>
+          <div class="sensor-val-row">
+            <div class="sensor-val"><span id="val-water">1.22</span><span class="sensor-unit">m</span></div>
+            <span class="trend-pill" id="trend-water">→ steady</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="bar-water" style="width:26%"></div></div>
+          <div class="sensor-meta">
+            <span>Rise: <strong id="meta-rise">0.0 cm/m</strong></span>
+            <span>Danger: <strong id="meta-thresh">2.50 m</strong></span>
+          </div>
+        </article>
+
+        <article class="sensor-card" id="card-rain">
+          <div class="sensor-top">
+            <span class="sensor-label">Rainfall</span>
+            <span class="badge badge-simulated">SIMULATED</span>
+          </div>
+          <div class="sensor-val-row">
+            <div class="sensor-val"><span id="val-rain">2</span><span class="sensor-unit">mm/h</span></div>
+            <span class="trend-pill" id="trend-rain">→ steady</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="bar-rain" style="width:2%"></div></div>
+          <div class="sensor-meta">
+            <span>Warning: <strong id="meta-rain-warn">LIGHT</strong></span>
+            <span>Status: <strong id="meta-rain-state">CALM</strong></span>
+          </div>
+        </article>
+
+        <article class="sensor-card" id="card-soil">
+          <div class="sensor-top">
+            <span class="sensor-label">Soil Moisture</span>
+            <span class="badge badge-simulated">SIMULATED</span>
+          </div>
+          <div class="sensor-val-row">
+            <div class="sensor-val"><span id="val-soil">38</span><span class="sensor-unit">%</span></div>
+            <span class="trend-pill" id="trend-soil">→ steady</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="bar-soil" style="width:38%"></div></div>
+          <div class="sensor-meta">
+            <span>Saturation: <strong id="meta-soil-sat">NORMAL</strong></span>
+            <span>Waterlog: <strong id="meta-soil-wl">LOW</strong></span>
+          </div>
+        </article>
+
+        <article class="sensor-card" id="card-temp">
+          <div class="sensor-top">
+            <span class="sensor-label">Temperature</span>
+            <span class="badge badge-simulated">SIMULATED</span>
+          </div>
+          <div class="sensor-val-row">
+            <div class="sensor-val"><span id="val-temp">26.4</span><span class="sensor-unit">°C</span></div>
+            <span class="trend-pill" id="trend-temp">→ steady</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="bar-temp" style="width:55%"></div></div>
+          <div class="sensor-meta">
+            <span>Station: <strong>ENV-05</strong></span>
+            <span>Habitat: <strong>Subtropical</strong></span>
+          </div>
+        </article>
+
+        <article class="sensor-card" id="card-health">
+          <div class="sensor-top">
+            <span class="sensor-label">System Health</span>
+            <span class="badge badge-simulated">SIMULATED</span>
+          </div>
+          <div class="sensor-val-row">
+            <div class="sensor-val"><span id="val-batt">86</span><span class="sensor-unit">%</span></div>
+            <span class="badge badge-ok" id="badge-eq-status">NOMINAL</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="bar-batt" style="width:86%"></div></div>
+          <div class="sensor-meta">
+            <span>Link: <strong id="meta-conn">5/5 online</strong></span>
+            <span>Solar: <strong id="meta-solar">0.0 W</strong></span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Ecosystem Map + Interactive Flood Simulation Control Panel -->
+      <div class="console-grid">
+        <!-- Left: Interactive Ecosystem Map + Wildlife Movement Status -->
+        <div class="panel" id="panel-map">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span>Interactive Floodplain Ecosystem Map</span>
+              <span class="badge badge-simulated">FICTIONAL REPRESENTATIVE MAP</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="mono muted" style="font-size:11px" id="map-inundated">Floodplain submerged: 0%</span>
+              <span class="badge badge-proposed" id="map-light-badge">LIGHTS: STANDBY</span>
+            </div>
+          </div>
+
+          <div class="map-stage" id="map-stage">
+            <canvas id="map-base-canvas" width="1000" height="620"></canvas>
+            <canvas id="map-water-canvas" width="1000" height="620"></canvas>
+            <svg id="map-overlay-svg" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" aria-label="Interactive ecosystem map overlay"></svg>
+            <div class="map-overlay-tag">FICTIONAL FLOODPLAIN ECOSYSTEM · ELEVATION DATUM = RIVER GAUGE (m)</div>
+            <div class="map-flood-pill">
+              <span>STAGE <strong class="mono" id="map-stage-readout" style="color:var(--teal)">1.22 m</strong></span>
+              <span id="map-risk-readout" style="color:var(--leaf)">NORMAL</span>
+            </div>
+            <div class="map-tooltip" id="map-tooltip" role="tooltip"></div>
+          </div>
+
+          <div class="map-toolbar">
+            <div class="layer-toggles" id="map-layer-toggles">
+              <button class="chip-toggle on" data-layer="routes" type="button">Escape Routes</button>
+              <button class="chip-toggle on" data-layer="wildlife" type="button">Wildlife Visual</button>
+              <button class="chip-toggle on" data-layer="sensors" type="button">Sensors</button>
+              <button class="chip-toggle on" data-layer="protection" type="button">Soil Protection</button>
+              <button class="chip-toggle on" data-layer="restoration" type="button">Restoration Zones</button>
+              <button class="chip-toggle on" data-layer="scent" type="button">Scent Markers (Exp)</button>
+            </div>
+            <span class="muted" style="font-size:11px">Hover or click any station, route, or zone to inspect.</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="map-legend" aria-label="Map Legend">
+            <div class="legend-item"><span class="leg-swatch" style="background:#164e63;border:1px solid #38bdf8"></span>River &amp; Floodwater</div>
+            <div class="legend-item"><span class="leg-swatch" style="background:#3a5f3b;border:1px solid #86efac"></span>Elevated Safe Ground</div>
+            <div class="legend-item"><span class="leg-swatch" style="background:rgba(74,222,128,0.22);border:1px dashed #4ade80"></span>Wildlife Habitat Zone</div>
+            <div class="legend-item"><span class="leg-swatch" style="background:rgba(251,191,36,0.22);border:2px solid #fbbf24"></span>Lit Escape Pathway</div>
+            <div class="legend-item"><span class="leg-swatch" style="background:#0ea5e9;border-radius:50%"></span>Water-Level Station</div>
+            <div class="legend-item"><span class="leg-swatch" style="background:#10b981;border:1px solid #a7f3d0"></span>Root Mat / Barrier / Buffer</div>
+            <div class="legend-item"><span class="leg-swatch" style="background:rgba(45,212,191,0.2);border:1px dashed #2dd4bf;border-radius:50%"></span>Restoration Zone</div>
+            <div class="legend-item"><span class="leg-swatch" style="background:rgba(192,132,252,0.25);border:1px dotted #c084fc;border-radius:50%"></span>Experimental Scent Marker</div>
+          </div>
+
+          <!-- Wildlife Movement Visualisation Panel -->
+          <div class="wildlife-panel" id="panel-wildlife">
+            <div class="wildlife-grid">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px">
+                  <strong class="display" style="font-size:13px">Wildlife Movement Visualisation</strong>
+                  <span class="badge badge-simulated">CONCEPTUAL VISUAL</span>
+                  <span class="mono" style="font-size:11.5px;color:var(--teal)" id="wl-status-text">Animals in habitat zones (standby)</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+                  <div class="bar-track" style="height:7px"><div class="bar-fill" id="wl-progress-bar" style="width:0%"></div></div>
+                  <span class="mono" style="font-size:11.5px;min-width:42px;text-align:right" id="wl-progress-pct">0%</span>
+                </div>
+                <div class="muted" style="font-size:11.5px" id="wl-disclaimer">
+                  Conceptual illustration only — real wildlife have not been tested with this system, and not all species will follow artificial lights. Low-intensity amber lighting is proposed to reduce nocturnal disturbance, not guaranteed harmless.
+                </div>
+              </div>
+              <div>
+                <div class="mono muted" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em">Active Corridor Selection (Terrain Clearance)</div>
+                <div class="corridor-pills" id="wl-corridor-pills"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Dedicated Interactive Flood Simulation Control Panel -->
+        <aside class="panel" id="panel-controls">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span>Interactive Flood Simulation</span>
+              <span class="badge badge-simulated" id="sim-run-badge">PAUSED</span>
+            </div>
+            <span class="mono muted" style="font-size:11px" id="sim-clock-readout">SIM 04:30</span>
+          </div>
+          <div class="panel-body">
+            <!-- Transport Controls -->
+            <div class="sim-transport">
+              <button class="btn btn-primary" id="btn-start" type="button">START SIMULATION</button>
+              <button class="btn" id="btn-pause" type="button">PAUSE</button>
+              <button class="btn" id="btn-reset" type="button">RESET</button>
+            </div>
+
+            <!-- Scenario Presets -->
+            <div class="mono muted" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Flood Scenarios</div>
+            <div class="scenario-grid">
+              <button class="btn btn-sm btn-active" data-scenario="normal" type="button">NORMAL CONDITIONS</button>
+              <button class="btn btn-sm btn-teal" data-scenario="heavy_rain" type="button">HEAVY RAIN</button>
+              <button class="btn btn-sm btn-warn" data-scenario="rapid_flood" type="button">RAPID FLOOD</button>
+              <button class="btn btn-sm btn-crit" data-scenario="critical_flood" type="button">CRITICAL FLOOD</button>
+              <button class="btn btn-sm" data-scenario="receding" type="button">FLOOD RECEDING</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Interactive Sliders -->
+            <div class="slider-list">
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="sl-water">Water Level (River Gauge)</label>
+                  <output id="out-water" for="sl-water">1.22 m</output>
+                </div>
+                <input id="sl-water" type="range" min="0.8" max="4.4" step="0.05" value="1.22" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="sl-rise">Rate of Water Rise (Inflow)</label>
+                  <output id="out-rise" for="sl-rise">0.0 cm/min</output>
+                </div>
+                <input id="sl-rise" type="range" min="-10" max="10" step="0.5" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="sl-rain">Rainfall Intensity</label>
+                  <output id="out-rain" for="sl-rain">2 mm/h</output>
+                </div>
+                <input id="sl-rain" type="range" min="0" max="130" step="2" value="2" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="sl-soil">Soil Saturation</label>
+                  <output id="out-soil" for="sl-soil">38%</output>
+                </div>
+                <input id="sl-soil" type="range" min="15" max="100" step="1" value="38" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="sl-batt">Battery Level (Solar Bank)</label>
+                  <output id="out-batt" for="sl-batt">86%</output>
+                </div>
+                <input id="sl-batt" type="range" min="0" max="100" step="1" value="86" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="sl-thresh">Configurable Danger Threshold</label>
+                  <output id="out-thresh" for="sl-thresh">2.50 m</output>
+                </div>
+                <input id="sl-thresh" type="range" min="1.9" max="3.3" step="0.05" value="2.5" />
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Simulation Speed -->
+            <div style="margin-bottom:10px">
+              <div class="slider-head" style="margin-bottom:5px">
+                <span style="font-size:12px;color:var(--cream-dim)">Simulation Speed</span>
+                <span class="mono" style="font-size:11.5px;color:var(--teal)" id="out-speed">1x</span>
+              </div>
+              <div class="speed-group" id="speed-group">
+                <button class="seg-btn" data-speed="0.5" type="button">0.5x</button>
+                <button class="seg-btn active" data-speed="1" type="button">1x</button>
+                <button class="seg-btn" data-speed="2" type="button">2x</button>
+                <button class="seg-btn" data-speed="4" type="button">4x</button>
+                <button class="seg-btn" data-speed="8" type="button">8x</button>
+              </div>
+            </div>
+
+            <!-- Recovery State & Manual Override -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div>
+                <div style="font-size:11px;color:var(--sage);margin-bottom:4px">Post-Flood Light Recovery</div>
+                <div class="seg-group" id="recovery-group">
+                  <button class="seg-btn active" data-recovery="dim" type="button">DIM</button>
+                  <button class="seg-btn" data-recovery="off" type="button">OFF</button>
+                  <button class="seg-btn" data-recovery="hold" type="button">HOLD</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:11px;color:var(--sage);margin-bottom:4px">Manual Light Override</div>
+                <div class="seg-group" id="override-group">
+                  <button class="seg-btn active" data-override="AUTO" type="button">AUTO</button>
+                  <button class="seg-btn" data-override="FORCE_ON" type="button">ON</button>
+                  <button class="seg-btn" data-override="FORCE_OFF" type="button">OFF</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 4 Live Updating Telemetry Charts -->
+      <div class="charts-grid" id="panel-charts">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Water Level Over Time <span class="badge badge-simulated">SIMULATED</span></div>
+            <span class="mono muted" style="font-size:11px" id="chart-water-note">Danger: 2.50 m · Critical: 3.50 m</span>
+          </div>
+          <div class="panel-body" style="padding:10px 12px">
+            <div class="chart-box"><canvas id="chart-water"></canvas></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Rainfall Intensity Over Time <span class="badge badge-simulated">SIMULATED</span></div>
+            <span class="mono muted" style="font-size:11px">Heavy: 35 mm/h · Extreme: 75 mm/h</span>
+          </div>
+          <div class="panel-body" style="padding:10px 12px">
+            <div class="chart-box"><canvas id="chart-rain"></canvas></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Soil Moisture Over Time <span class="badge badge-simulated">SIMULATED</span></div>
+            <span class="mono muted" style="font-size:11px">Saturation: 68% · Waterlog: 85%</span>
+          </div>
+          <div class="panel-body" style="padding:10px 12px">
+            <div class="chart-box"><canvas id="chart-soil"></canvas></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">System Alert History <span class="badge badge-simulated">SIMULATED</span></div>
+            <span class="mono muted" style="font-size:11px" id="chart-alerts-note">Severity &amp; active count</span>
+          </div>
+          <div class="panel-body" style="padding:10px 12px">
+            <div class="chart-box"><canvas id="chart-alerts"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Live Event Log + Live System Pipeline Preview -->
+      <div class="bottom-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Live System Event Log <span class="badge badge-simulated">SIMULATED</span></div>
+            <button class="btn btn-sm" id="btn-open-full-log" type="button">Open Alert Centre →</button>
+          </div>
+          <div class="panel-body">
+            <div class="log-list" id="live-log-feed"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Live Response Pipeline <span class="badge badge-proposed">PROPOSED FLOW</span></div>
+            <button class="btn btn-sm" id="btn-open-arch" type="button">Architecture →</button>
+          </div>
+          <div class="panel-body">
+            <div class="pipeline-mini" id="live-pipeline-mini"></div>
+            <div class="callout callout-info" style="margin-top:10px;padding:9px 11px;font-size:11.5px">
+              <strong>Data Integrity Notice:</strong> All readings originate from <code class="mono">SimulatedSensorSource</code>. Real hardware sensors are not connected in this software prototype.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 2: VEGETATION PROTECTION CONSOLE (#/vegetation)
+         ================================================================== -->
+    <section class="view" id="view-vegetation" aria-label="Vegetation Protection Console">
+      <div id="vegetation-root"></div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 3: HABITAT RESTORATION CONSOLE (#/restoration)
+         ================================================================== -->
+    <section class="view" id="view-restoration" aria-label="Habitat Restoration Console">
+      <div id="restoration-root"></div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 4: SCENT GUIDANCE MODULE (#/scent)
+         ================================================================== -->
+    <section class="view" id="view-scent" aria-label="Experimental Scent Guidance Module">
+      <div id="scent-root"></div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 5: EVENT LOG & ALERT CENTRE (#/alerts)
+         ================================================================== -->
+    <section class="view" id="view-alerts" aria-label="Event Log and Alert Centre">
+      <div id="alerts-root"></div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 6: SYSTEM ARCHITECTURE & EQUIPMENT (#/architecture)
+         ================================================================== -->
+    <section class="view" id="view-architecture" aria-label="System Architecture and Flood-Resistant Equipment">
+      <div id="architecture-root"></div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER — HONESTY & TEAM ATTRIBUTION
+       ==================================================================== -->
+  <footer class="footer">
+    <div>
+      <strong style="color:var(--cream)">SYMBIOTIX | Smart Wildlife Escape Pathways &amp; Ecosystem Protection</strong><br />
+      Team SYMBIOTIX · IHS Dubai · FIRST LEGO League Challenge — Season BIOGLOW · <em>Connected by Nature. Driven by Innovation.</em><br />
+      Software concept prototype for one component of our Innovation Project. No real sensors connected; no field testing or wildlife validation claimed.
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <span class="badge badge-simulated">SIMULATED</span>
+      <span class="badge badge-proposed">PROPOSED</span>
+      <span class="badge badge-experimental">EXPERIMENTAL</span>
+      <span class="badge badge-indev">IN DEVELOPMENT</span>
+      <span class="badge badge-planned">PLANNED</span>
+    </div>
+  </footer>
+
+  <!-- Scripts (modular, zero external build required) -->
+  <script src="js/core/config.js"></script>
+  <script src="js/core/util.js"></script>
+  <script src="js/core/terrain.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/eventLog.js"></script>
+  <script src="js/sim/environmentModel.js"></script>
+  <script src="js/data/sources.js"></script>
+  <script src="js/core/wildlife.js"></script>
+  <script src="js/sim/scenarios.js"></script>
+  <script src="js/core/engine.js"></script>
+  <script src="js/ui/map.js"></script>
+  <script src="js/ui/charts.js"></script>
+  <script src="js/ui/dashboard.js"></script>
+  <script src="js/ui/vegetation.js"></script>
+  <script src="js/ui/restoration.js"></script>
+  <script src="js/ui/scent.js"></script>
+  <script src="js/ui/alerts.js"></script>
+  <script src="js/ui/architecture.js"></script>
+  <script src="js/ui/demo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

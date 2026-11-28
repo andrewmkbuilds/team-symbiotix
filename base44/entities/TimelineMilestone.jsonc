@@ -1,0 +1,88 @@
+{
+  "name": "TimelineMilestone",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "Inception",
+        "Research & background",
+        "Concept development",
+        "Prototyping",
+        "Testing & validation",
+        "Deployment"
+      ]
+    },
+    "milestone_status": {
+      "type": "string",
+      "enum": [
+        "Complete",
+        "In progress",
+        "Planned"
+      ],
+      "default": "Planned"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "highlight": {
+      "type": "boolean",
+      "default": false
+    },
+    "related_project_id": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "draft",
+        "archived"
+      ],
+      "default": "published"
+    }
+  },
+  "required": [
+    "title",
+    "phase"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

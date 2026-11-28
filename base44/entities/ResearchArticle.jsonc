@@ -1,0 +1,99 @@
+{
+  "name": "ResearchArticle",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "publication_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Biology",
+        "Biotechnology",
+        "Environmental Science",
+        "Engineering",
+        "Data & Sensors",
+        "Methodology",
+        "Sustainability"
+      ]
+    },
+    "evidence_status": {
+      "type": "string",
+      "enum": [
+        "Background explainer",
+        "Hypothesis",
+        "Planned experiment",
+        "Preliminary observation",
+        "Validated result"
+      ],
+      "default": "Background explainer"
+    },
+    "cover_image": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_project_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "draft",
+        "archived"
+      ],
+      "default": "published"
+    }
+  },
+  "required": [
+    "title",
+    "summary"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

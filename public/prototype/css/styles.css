@@ -59,11 +59,21 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom subtle scrollbar */
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--bg-0); }
-::-webkit-scrollbar-thumb { background: rgba(114, 184, 148, 0.24); border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(114, 184, 148, 0.42); }
+/* Custom branded scrollbar — slim, glow-tipped, forest-green */
+* { scrollbar-width: thin; scrollbar-color: var(--leaf-deep) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(27, 107, 69, 0.55), rgba(45, 212, 191, 0.45));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(74, 222, 128, 0.75), rgba(45, 212, 191, 0.65));
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-corner { background: transparent; }
 
 /* Focus accessibility */
 :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }

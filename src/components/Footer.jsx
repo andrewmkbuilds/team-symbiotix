@@ -13,6 +13,7 @@ const LINKS = [
   { label: "Gallery", to: "/gallery" },
   { label: "Sponsors", to: "/sponsors" },
   { label: "Contact", to: "/contact" },
+  { label: "Verification & Transparency", to: "/verification" },
 ];
 
 export default function Footer() {

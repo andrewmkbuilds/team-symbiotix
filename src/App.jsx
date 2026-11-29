@@ -16,6 +16,7 @@ import ResearchDetail from '@/pages/ResearchDetail';
 import ProjectDetail from '@/pages/ProjectDetail';
 import Sponsors from '@/pages/Sponsors';
 import Legal from '@/pages/Legal';
+import Verification from '@/pages/Verification';
 import PageNotFound from './lib/PageNotFound';
 
 // Public marketing site: every route below is open to everyone.
@@ -51,6 +52,7 @@ const SiteRoutes = () => {
         <Route path="/timeline" element={<Navigate to="/journey" replace />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/privacy" element={<Legal />} />
+        <Route path="/verification" element={<Verification />} />
         <Route path="/innovation" element={<Innovation />} />
         <Route path="/robot-game" element={<RobotGame />} />
         <Route path="/robot-design" element={<RobotDesign />} />

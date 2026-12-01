@@ -1,8 +1,8 @@
 // Sponsorship page content.
 //
-// Package names and amounts are fixed by the team: Bronze AED 750, Silver
-// AED 1,000, Gold AED 2,000, Platinum AED 3,000 — the only ones the site may
-// show. Every benefit below is subject to written agreement, availability,
+// Package names and amounts are fixed by the team: Bronze AED 1,000,
+// Silver AED 2,500, Gold AED 3,000, Platinum AED 5,000 — the only ones the
+// site may show. Every benefit below is subject to written agreement, availability,
 // team approval, relevant competition rules and production constraints.
 //
 // Nothing here may describe support as already received: these are options to
@@ -79,7 +79,7 @@ export const TIERS = [
   {
     id: "bronze",
     name: "Bronze",
-    amount: "AED 750",
+    amount: "AED 1,000",
     tagline: "Support the foundations of our journey.",
     summary:
       "An accessible entry-level partnership helping support essential robotics resources, materials and project development.",
@@ -90,7 +90,7 @@ export const TIERS = [
   {
     id: "silver",
     name: "Silver",
-    amount: "AED 1,000",
+    amount: "AED 2,500",
     tagline: "Power our technology and engineering.",
     summary:
       "For partners supporting robotics equipment, electronics, coding and prototyping.",
@@ -101,7 +101,7 @@ export const TIERS = [
   {
     id: "gold",
     name: "Gold",
-    amount: "AED 2,000",
+    amount: "AED 3,000",
     tagline: "Advance engineering and innovation.",
     summary:
       "For partners providing substantial support to our engineering work, robot development, testing and Innovation Project research.",
@@ -112,7 +112,7 @@ export const TIERS = [
   {
     id: "platinum",
     name: "Platinum",
-    amount: "AED 3,000",
+    amount: "AED 5,000",
     tagline: "Become a leading partner in our journey.",
     summary:
       "Our highest sponsorship tier, designed for partners providing significant financial or in-kind support.",
@@ -126,7 +126,7 @@ export const TIERS = [
 export const PACKAGE_MATRIX = [
   {
     benefit: "Contribution",
-    values: ["AED 750", "AED 1,000", "AED 2,000", "AED 3,000"],
+    values: ["AED 1,000", "AED 2,500", "AED 3,000", "AED 5,000"],
   },
   {
     benefit: "Website logo",

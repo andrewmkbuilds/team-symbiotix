@@ -23,7 +23,7 @@ import { useSiteSettings } from "@/hooks/useSiteSettings";
  * Sponsorship page.
  *
  * Packages, amounts and benefits come from src/lib/sponsorship.js: Bronze
- * AED 750, Silver AED 1,000, Gold AED 2,000, Platinum AED 3,000. Nothing on this
+ * AED 1,000, Silver AED 2,500, Gold AED 3,000, Platinum AED 5,000. Nothing on this
  * page describes support as already received.
  */
 export default function Sponsors() {

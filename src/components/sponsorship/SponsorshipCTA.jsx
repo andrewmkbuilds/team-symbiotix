@@ -28,7 +28,7 @@ export default function SponsorshipCTA({ email }) {
               Let's build something meaningful together.
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-              Whether it's AED 750, an ESP32 board, robotics equipment, prototype materials, or a custom partnership — let's explore working together.
+              Whether it's AED 1,000, an ESP32 board, robotics equipment, prototype materials, or a custom partnership — let's explore working together.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               We'll talk through your goals, agree recognition and keep you informed throughout.
